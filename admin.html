@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Yamato Cat Studio｜管理画面</title>
+  <style>
+    :root{--ink:#302925;--brown:#8a6852;--cream:#f7f3ef;--line:#e5ded7}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}.wrap{max-width:900px;margin:auto;padding:28px 18px 70px}h1,h2{font-family:Georgia,"Hiragino Mincho ProN",serif}h1{margin-bottom:4px}h2{font-size:1.25rem;margin:0 0 14px}.notice{padding:14px 16px;border-radius:12px;background:#fff6dd;font-size:.86rem}.panel{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff}.toolbar,.actions{display:flex;flex-wrap:wrap;gap:10px}button,.file-label{padding:10px 14px;border:1px solid var(--brown);border-radius:999px;background:#fff;color:var(--brown);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}.primary{background:var(--brown);color:#fff}.file-label input{display:none}.list{display:grid;gap:12px}.item{padding:14px;border:1px solid var(--line);border-radius:12px}.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}label{display:grid;gap:4px;font-size:.75rem;color:#665c56}input,textarea{width:100%;padding:9px;border:1px solid #d8cec7;border-radius:8px;font:inherit;font-size:.9rem}textarea{min-height:65px}small,#status{color:#766c66;font-size:.8rem}.remove{margin-top:10px;border-color:#b35e5e;color:#9c4545}.section-add{margin-top:13px}@media(max-width:560px){.item-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body><main class="wrap">
+  <h1>Yamato Cat Studio 管理画面</h1><p>画像・動画・紹介文を編集し、<code>data/site.json</code> を保存します。</p>
+  <p class="notice">「プロジェクトフォルダを選択」を使うと、Chrome / Edgeでローカルの <code>data/site.json</code> を直接更新できます。Cloudflare Pagesの公開済みファイルはブラウザから書き換えられないため、保存後にGitへ反映して再デプロイしてください。</p>
+  <div class="toolbar panel"><button id="choose-folder">プロジェクトフォルダを選択</button><label class="file-label">site.jsonを読み込む<input id="json-file" type="file" accept="application/json"></label><button id="download">JSONをダウンロード</button><span id="status">読み込み中…</span></div>
+  <form id="editor">
+    <section class="panel"><h2>基本情報・SNS</h2><div class="item-grid" id="basic"></div></section>
+    <section class="panel"><h2>キャラクター</h2><div class="list" id="characters"></div><button class="section-add" type="button" data-add="characters">＋ キャラクターを追加</button></section>
+    <section class="panel"><h2>シリーズ</h2><div class="list" id="series"></div><button class="section-add" type="button" data-add="series">＋ シリーズを追加</button></section>
+    <section class="panel"><h2>ギャラリー（画像追加）</h2><small>画像は <code>images/</code> に置き、例のようにパスを入力してください。</small><div class="list" id="gallery"></div><button class="section-add" type="button" data-add="gallery">＋ 画像を追加</button></section>
+    <section class="panel"><h2>YouTube動画</h2><small>YouTubeの「埋め込む」用URL（https://www.youtube.com/embed/…）を入力します。</small><div class="list" id="videos"></div><button class="section-add" type="button" data-add="videos">＋ 動画を追加</button></section>
+    <section class="panel"><h2>TikTok</h2><div class="item-grid" id="tiktok"></div></section>
+    <div class="actions panel"><button class="primary" type="submit">保存（site.jsonを書き換え）</button><button type="button" id="download-bottom">JSONをダウンロード</button></div>
+  </form>
+</main><script src="admin.js"></script></body></html>
